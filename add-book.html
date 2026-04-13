@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<title>Add Book To Inventory</title>
+</head>
+
+<body onload="display()">
+
+  <div>
+	
+	<h2> Add Book</h2>
+	<p> Welcome librarian!!!</p>
+	Book Name:<br>
+	<input type="text" placeholder="Enter bookname" id="bookname"><br><br>
+	Quantity:<br>
+	<input type="number" placeholder="Enter quantity" id="quantity"><br><br>
+	<button id="addbtn" onclick="add()">Add</button>
+	<button id="logoutbtn" onclick="window.location.href='liblogin.html'">Logout</button>
+	<p id="message"></p>
+  </div>
+  <script>
+	
+	function add() {
+    		let book = document.getElementById("bookname").value;
+   		let qty = document.getElementById("quantity").value;
+    		let msg = document.getElementById("message"); // Define the message element
+   		let items = JSON.parse(localStorage.getItem("Book_Information")) || [];
+    		items.push({book: book, qty: qty});
+		localStorage.setItem("Book_Information", JSON.stringify(items));
+		msg.innerText = "Book added successfully";
+		document.getElementById("bookname").value = "";
+    		document.getElementById("quantity").value = "";
+	}
+
+  </script>
+</body>
+</html> 

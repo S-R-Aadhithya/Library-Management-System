@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Librarian Login Page</title>
+</head>
+<body>
+  <div>
+    <h3>Librarian Login Page</h3> 
+    Username:<br>
+    <input type="text" placeholder="Enter username" id="username"><br><br>
+    Password:<br>
+    <input type="password" placeholder="Enter password" id="password"><br><br>
+    
+    <button onclick="login()" id="loginbtn">Login</button>
+    <button onclick="window.location.href='login.html'">Back</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let attempts = 0;
+    const MAX_ATTEMPTS = 3;
+    
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let msg = document.getElementById("message");
+        let btn = document.getElementById("loginbtn");
+
+        if (user === "librarian" && pass === "lib123") {
+            msg.innerText = "Login Successful";
+            sessionStorage.setItem("isLoggedIn", "true");
+            window.location.href = "add-book.html";
+            return;
+        }
+
+
+        attempts++;
+        
+        if (attempts >= MAX_ATTEMPTS) {
+            btn.disabled = true;
+            msg.innerText = "3 invalid attempts reached. Login blocked.";
+            sessionStorage.setItem("isLoggedIn", "false");
+        } else {
+            msg.innerText = "Invalid credentials. " + (MAX_ATTEMPTS - attempts) + " attempts remaining.";
+        }
+    }
+  </script>
+</body>
+</html>

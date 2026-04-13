@@ -1,0 +1,3 @@
+[safe]
+	directory = '%(prefix)///SERVER-PGLAB1/RoamingProfiles$/test1'
+	directory = *

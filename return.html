@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student Return Page</title>
+</head>
+<body>
+  <div>
+    <h2>Return Borrowed Books</h2>
+    Return Book:<br>
+    <input type="text" placeholder="Enter book name" id="returnbook"><br><br>
+    Return Quantity:<br>
+    <input type="number" placeholder="Enter quantity of book" id="returnqty"><br><br>
+    <button id="returnbtn" onclick="processReturn()">Return</button>
+    <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+    <button onclick="window.location.href='login.html'">Logout</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    function processReturn() {
+        let retBook = document.getElementById("returnbook").value.trim();
+        let retQty = parseInt(document.getElementById("returnqty").value);
+        let msg = document.getElementById("message");
+
+        if (retBook && retQty > 0) {
+            let items = JSON.parse(localStorage.getItem("Book_Information")) || [];
+            let found = false;
+            items.forEach(item => {
+                if (item.book.toLowerCase() === retBook.toLowerCase()) {
+                    item.qty = parseInt(item.qty) + retQty;
+                    found = true;
+                }
+            });
+
+            if (found) {
+                localStorage.setItem("Book_Information", JSON.stringify(items));
+                msg.innerText = "Return Successful! Inventory updated.";
+            } else {
+                msg.innerText = "Book not found in records.";
+            }
+        } else {
+            msg.innerText = "Enter all fields correctly.";
+        }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Library Dashboard</title>
+</head>
+<body onload="display()">
+
+    <h2>Book Dashboard</h2>
+    <p>Welcome student!!!</p>
+
+    <div>
+        <h3>Issue a Book</h3>
+        Book Name: <input type="text" id="issueBookName" placeholder="Enter name"><br><br>
+        Quantity: <input type="number" id="issueQty" placeholder="Qty"><br><br>
+        <button id="issuebtn" onclick="issueBook()">Confirm Issue</button>
+    </div>
+
+
+    <table border="1" id="bookTable">
+        <thead>
+            <tr>
+                <th>Book Name</th>
+                <th>Quantity Available</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+    </table>
+
+    <br>
+    <button onclick="window.location.href='return.html'">Go to Return</button>
+    <button onclick="window.location.href='studlogin.html'">Logout</button>
+    
+    <p id="message"></p>
+
+    <script>
+
+        function display() {
+            let tableBody = document.getElementById("tableBody");
+            let items = JSON.parse(localStorage.getItem("Book_Information")) || [];
+            tableBody.innerHTML = "";
+
+            if (items.length === 0) {
+                tableBody.innerHTML = "<tr><td colspan='2'>No books available</td></tr>";
+                return;
+            }
+
+            items.forEach((item) => {
+                let row = tableBody.insertRow();
+                row.insertCell(0).textContent = item.book; 
+                row.insertCell(1).textContent = item.qty;
+            });
+        }
+
+        function issueBook() {
+            let nameInput = document.getElementById("issueBookName").value.trim();
+            let qtyInput = parseInt(document.getElementById("issueQty").value);
+            let msg = document.getElementById("message");
+            
+            let items = JSON.parse(localStorage.getItem("Book_Information")) || [];
+            let found = false;
+
+            if (!nameInput || isNaN(qtyInput) || qtyInput <= 0) {
+                msg.innerText = "Please enter a valid book name and quantity.";
+                return;
+            }
+
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].book.toLowerCase() === nameInput.toLowerCase()) {
+                    found = true;
+                    let currentQty = parseInt(items[i].qty);
+
+                    if (currentQty >= qtyInput) {
+                        items[i].qty = currentQty - qtyInput;
+                        localStorage.setItem("Book_Information", JSON.stringify(items));
+                        
+                        msg.innerText = "Success! " + qtyInput + " copy of " + items[i].book + " issued.";
+                        
+                        display();
+                    } else {
+                        msg.innerText = "Error: Only " + currentQty + " copies available.";
+                    }
+                    break;
+                }
+            }
+
+            if (!found) {
+                msg.innerText = "Error: Book not found in inventory.";
+                msg.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>
